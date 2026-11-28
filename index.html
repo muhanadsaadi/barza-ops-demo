@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f766e">
+<title>Barza Ops — Demo</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--pri:#0f766e;--pri2:#14b8a6;--priL:#ccfbf1;--warn:#b45309;--warnL:#fef3c7;--bad:#b91c1c;--badL:#fee2e2;--ok:#15803d;--okL:#dcfce7;--r:12px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Tahoma,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+[dir=rtl] body{font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif}
+.app{display:flex;min-height:100vh}
+aside{width:220px;background:#0b3b37;color:#e6fffb;padding:16px 10px;position:sticky;top:0;height:100vh;flex-shrink:0}
+.brand{font-weight:700;font-size:18px;padding:4px 10px 2px}.brand small{display:block;font-weight:400;font-size:12px;opacity:.7}
+nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none;margin:2px 0;cursor:pointer}
+nav a:hover{background:#ffffff14}nav a.on{background:var(--pri2);color:#042f2e;font-weight:600}
+main{flex:1;min-width:0;padding:16px 20px 90px}
+header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+header.top h1{font-size:20px;margin:0;flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.d{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.sm{padding:5px 10px;font-size:13px}.btn:disabled{opacity:.5}
+select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+.kpi .l{color:var(--mute);font-size:13px}.kpi .v{font-size:22px;font-weight:700;margin-top:4px}.kpi .s{font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;font-size:14px;white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
+.tbl{overflow-x:auto}
+.num{text-align:end;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#eef2f7;color:#334155}
+.tag.ok{background:var(--okL);color:var(--ok)}.tag.w{background:var(--warnL);color:var(--warn)}.tag.b{background:var(--badL);color:var(--bad)}.tag.p{background:var(--priL);color:var(--pri)}
+.bar{height:8px;background:#eef2f7;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri2)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+label.f{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}label.f>*{margin-top:4px;color:var(--ink)}
+.banner{background:var(--warnL);color:var(--warn);padding:8px 12px;border-radius:10px;margin-bottom:12px;font-size:14px}
+.demo{background:#e0f2fe;color:#075985}
+/* modal */
+.ov{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:50;padding:12px}.ov.on{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.modal h2{margin:0 0 12px;font-size:18px}
+/* POS */
+.pos-wrap{display:flex;justify-content:center}
+.phone{width:390px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:0 10px 30px #0001}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);border-radius:99px;padding:7px 12px;background:#fff;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.wdisp{font-size:34px;font-weight:700;text-align:center;padding:8px;background:#f1f5f9;border-radius:12px;font-variant-numeric:tabular-nums}
+.price{font-size:28px;font-weight:800;text-align:center;color:var(--pri);margin:6px 0}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.keys button{padding:13px;font-size:20px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg{display:flex;gap:4px;background:#f1f5f9;padding:4px;border-radius:12px}.seg button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;font:inherit;cursor:pointer}.seg button.on{background:#fff;box-shadow:0 1px 3px #0002;font-weight:600}
+.sale{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.sale.x{opacity:.5;text-decoration:line-through}
+.net{font-size:12px;padding:3px 8px;border-radius:99px}.net.on{background:var(--okL);color:var(--ok)}.net.off{background:var(--badL);color:var(--bad)}
+.mnav{display:none}
+@media(max-width:860px){
+ aside{display:none}.g4{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}main{padding:12px 12px 90px}
+ .mnav{display:flex;position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);z-index:40;overflow-x:auto;padding-bottom:env(safe-area-inset-bottom)}
+ .mnav a{flex:1;min-width:64px;text-align:center;padding:8px 4px;font-size:11px;color:var(--mute);cursor:pointer}.mnav a b{display:block;font-size:18px}.mnav a.on{color:var(--pri);font-weight:700}
+ .phone{border:0;box-shadow:none;padding:0;border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside>
+  <div class="brand">Barza Ops<small id="tenantName">Demo Rentals</small></div>
+  <nav id="nav"></nav>
+ </aside>
+ <main>
+  <header class="top">
+   <h1 id="title"></h1>
+   <select id="role" style="width:auto"></select>
+   <button class="btn" id="lang">العربية</button>
+  </header>
+  <div class="banner demo" id="demoNote"></div>
+  <div id="view"></div>
+ </main>
+</div>
+<div class="mnav" id="mnav"></div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+
+<script>
+/* ---------- i18n ---------- */
+const T={en:{dashboard:"Dashboard",bookings:"Bookings",events:"Events",pos:"POS",inventory:"Inventory",expenses:"Expenses",partners:"Partners",
+demo:"Demo with fictional data — nothing is saved to a server. Refresh to reset.",
+revMonth:"Revenue (month)",expMonth:"Expenses (month)",netMonth:"Net profit",upcoming:"Upcoming events",bal:"Account balances",lowStock:"Low stock",
+newBooking:"New booking",customer:"Customer",phone:"Phone",pkg:"Package",date:"Date",time:"Time",location:"Location",guests:"Guests",status:"Status",total:"Total",paid:"Paid",due:"Due",notes:"Notes",
+save:"Save",cancel:"Cancel",close:"Close",inquiry:"Inquiry",confirmed:"Confirmed",completed:"Completed",cancelled:"Cancelled",flavors:"Flavors",discount:"Discount",transport:"Transport",
+event:"Event",staff:"Staff",machines:"Machines",type:"Type",private:"Private",public_pos:"Public / POS",planned:"Planned",live:"Live",closed:"Closed",openPos:"Open POS",
+item:"Item",kind:"Kind",onHand:"On hand",unit:"Unit",reorder:"Reorder at",value:"Value",asset:"Rental asset",consumable:"Consumable",ingredient:"Ingredient",product:"Flavor",recipe:"Recipe",
+category:"Category",amount:"Amount",account:"Account",ref:"Reference",paidBy:"Paid personally by",addExpense:"Add expense",
+cash:"Cash",bank:"Bank",card:"Card",transfer:"Bank transfer",personal:"Personal",
+period:"Period",revenue:"Revenue",cogs:"Cost of goods",otherInc:"Other income",share:"Share",shareAmt:"Share amount",fronted:"Paid personally",received:"Received personally",netDue:"Net due",
+weight:"Weight (g)",price:"Price",per100:"per 100 g",charge:"Charge",sales:"Sales today",offline:"Offline",online:"Online",queued:"queued",sync:"Sync now",
+cancelSale:"Cancel sale",reason:"Reason",pin:"Manager PIN",pinHint:"Demo PIN: 1234",wrongPin:"Wrong PIN",eod:"End of day",expected:"Expected",counted:"Counted",diff:"Difference",confirmClose:"Close day",
+salesCount:"sales",clear:"C",cup:"Cup",cone:"Cone",roleOwner:"Owner",rolePartner:"Partner",roleManager:"Manager",roleStaff:"Staff",noAccess:"Your role cannot see this screen.",
+deposit:"Deposit",all:"All",search:"Search…",reasonReq:"Reason is required",recordPay:"Record payment"},
+ar:{dashboard:"لوحة التحكم",bookings:"الحجوزات",events:"الفعاليات",pos:"نقطة البيع",inventory:"المخزون",expenses:"المصروفات",partners:"الشركاء",
+demo:"نسخة تجريبية ببيانات وهمية — لا يتم حفظ أي شيء. حدّث الصفحة لإعادة الضبط.",
+revMonth:"الإيرادات (الشهر)",expMonth:"المصروفات (الشهر)",netMonth:"صافي الربح",upcoming:"الفعاليات القادمة",bal:"أرصدة الحسابات",lowStock:"مخزون منخفض",
+newBooking:"حجز جديد",customer:"العميل",phone:"الهاتف",pkg:"الباقة",date:"التاريخ",time:"الوقت",location:"الموقع",guests:"الضيوف",status:"الحالة",total:"الإجمالي",paid:"المدفوع",due:"المتبقي",notes:"ملاحظات",
+save:"حفظ",cancel:"إلغاء",close:"إغلاق",inquiry:"استفسار",confirmed:"مؤكد",completed:"مكتمل",cancelled:"ملغي",flavors:"النكهات",discount:"خصم",transport:"التوصيل",
+event:"الفعالية",staff:"الموظفون",machines:"الآلات",type:"النوع",private:"خاصة",public_pos:"عامة / بيع",planned:"مخطط",live:"جارية",closed:"مغلقة",openPos:"فتح نقطة البيع",
+item:"الصنف",kind:"النوع",onHand:"المتوفر",unit:"الوحدة",reorder:"حد الطلب",value:"القيمة",asset:"أصل للتأجير",consumable:"مستهلك",ingredient:"مكوّن",product:"نكهة",recipe:"الوصفة",
+category:"الفئة",amount:"المبلغ",account:"الحساب",ref:"المرجع",paidBy:"دفعها شخصياً",addExpense:"إضافة مصروف",
+cash:"نقدي",bank:"البنك",card:"بطاقة",transfer:"تحويل بنكي",personal:"شخصي",
+period:"الفترة",revenue:"الإيرادات",cogs:"تكلفة البضاعة",otherInc:"إيرادات أخرى",share:"الحصة",shareAmt:"قيمة الحصة",fronted:"دفع شخصياً",received:"استلم شخصياً",netDue:"الصافي المستحق",
+weight:"الوزن (غ)",price:"السعر",per100:"لكل 100 غ",charge:"تحصيل",sales:"مبيعات اليوم",offline:"غير متصل",online:"متصل",queued:"بانتظار المزامنة",sync:"مزامنة الآن",
+cancelSale:"إلغاء البيع",reason:"السبب",pin:"رمز المدير",pinHint:"الرمز التجريبي: 1234",wrongPin:"رمز خاطئ",eod:"إقفال اليوم",expected:"المتوقع",counted:"المعدود",diff:"الفرق",confirmClose:"إقفال اليوم",
+salesCount:"عملية",clear:"م",cup:"كوب",cone:"كون",roleOwner:"المالك",rolePartner:"شريك",roleManager:"مدير",roleStaff:"موظف",noAccess:"صلاحيتك لا تسمح بعرض هذه الشاشة.",
+deposit:"عربون",all:"الكل",search:"بحث…",reasonReq:"السبب مطلوب",recordPay:"تسجيل دفعة"}};
+let L="en";const t=k=>T[L][k]??k;
+const nm=o=>L==="ar"?(o.ar||o.en):o.en;
+const money=v=>(+v).toFixed(3)+" "+(L==="ar"?"ر.ع":"OMR");
+
+/* ---------- demo data ---------- */
+const cfg={price100:0.700};
+const accounts=[{id:"cash",en:"Cash box",ar:"الصندوق النقدي",bal:412.350},{id:"bank",en:"Bank account",ar:"الحساب البنكي",bal:2184.900},
+ {id:"pA",en:"Partner A — personal",ar:"الشريك أ — شخصي",bal:96.000},{id:"pB",en:"Partner B — personal",ar:"الشريك ب — شخصي",bal:0},{id:"pC",en:"Partner C — personal",ar:"الشريك ج — شخصي",bal:35.500}];
+const partners=[{id:"A",en:"Partner A",ar:"الشريك أ",share:33.333,fronted:42.000,received:96.000},{id:"B",en:"Partner B",ar:"الشريك ب",share:33.333,fronted:120.500,received:0},{id:"C",en:"Partner C",ar:"الشريك ج",share:33.334,fronted:0,received:35.500}];
+const packages=[{id:"P1",en:"Mini — 2 hrs, 1 machine",ar:"ميني — ساعتان، آلة واحدة",price:85},{id:"P2",en:"Classic — 3 hrs, 3 flavors",ar:"كلاسيك — 3 ساعات، 3 نكهات",price:140},{id:"P3",en:"Premium — 4 hrs, 2 machines",ar:"بريميوم — 4 ساعات، آلتان",price:260}];
+const flavors=[{id:"F1",en:"Vanilla",ar:"فانيلا"},{id:"F2",en:"Chocolate",ar:"شوكولاتة"},{id:"F3",en:"Mango",ar:"مانجو"},{id:"F4",en:"Pistachio",ar:"فستق"},{id:"F5",en:"Strawberry",ar:"فراولة"},{id:"F6",en:"Saffron & cardamom",ar:"زعفران وهيل"}];
+let bookings=[
+ {no:"BK-0031",cust:"Al Noor School",phone:"9xxx 1201",pkg:"P3",date:"2026-12-03",time:"16:00",loc:"Al Khuwair",guests:300,status:"confirmed",total:285,paid:130,fl:["F1","F3","F6"]},
+ {no:"BK-0032",cust:"Sara — birthday",phone:"9xxx 4410",pkg:"P1",date:"2026-12-05",time:"18:30",loc:"Qurum",guests:40,status:"confirmed",total:95,paid:40,fl:["F2","F5"]},
+ {no:"BK-0033",cust:"Blue Coast Hotel",phone:"2xxx 9000",pkg:"P2",date:"2026-12-10",time:"19:00",loc:"Shatti Al Qurum",guests:150,status:"inquiry",total:140,paid:0,fl:["F1","F2","F4"]},
+ {no:"BK-0029",cust:"Tech Corp — family day",phone:"9xxx 7722",pkg:"P3",date:"2026-11-21",time:"15:00",loc:"Madinat Al Irfan",guests:400,status:"completed",total:310,paid:310,fl:["F1","F2","F3","F6"]},
+ {no:"BK-0030",cust:"Hamad — wedding",phone:"9xxx 3355",pkg:"P2",date:"2026-11-25",time:"20:00",loc:"Seeb",guests:220,status:"cancelled",total:140,paid:0,fl:["F4"]}];
+const events=[
+ {id:"E1",en:"Winter Fair — Day 2",ar:"معرض الشتاء — اليوم 2",date:"2026-11-28",loc:"Muscat Expo",type:"public_pos",status:"live",staff:2,machines:2},
+ {id:"E2",en:"Al Noor School",ar:"مدرسة النور",date:"2026-12-03",loc:"Al Khuwair",type:"private",status:"planned",staff:2,machines:2,bk:"BK-0031"},
+ {id:"E3",en:"Sara — birthday",ar:"عيد ميلاد سارة",date:"2026-12-05",loc:"Qurum",type:"private",status:"planned",staff:1,machines:1,bk:"BK-0032"},
+ {id:"E4",en:"Winter Fair — Day 1",ar:"معرض الشتاء — اليوم 1",date:"2026-11-27",loc:"Muscat Expo",type:"public_pos",status:"closed",staff:2,machines:2}];
+const items=[
+ {en:"Soft-serve machine",ar:"آلة آيس كريم",kind:"asset",unit:"pcs",on:3,re:0,cost:0},
+ {en:"Paper cups 8oz",ar:"أكواب ورقية 8 أونصة",kind:"consumable",unit:"pcs",on:640,re:500,cost:0.025},
+ {en:"Waffle cones",ar:"أكواز وافل",kind:"consumable",unit:"pcs",on:180,re:300,cost:0.045},
+ {en:"Spoons",ar:"ملاعق",kind:"consumable",unit:"pcs",on:900,re:400,cost:0.008},
+ {en:"Vanilla base mix",ar:"خليط فانيلا",kind:"ingredient",unit:"kg",on:14.5,re:10,cost:2.100},
+ {en:"Chocolate base mix",ar:"خليط شوكولاتة",kind:"ingredient",unit:"kg",on:6,re:10,cost:2.400},
+ {en:"Mango puree",ar:"هريس مانجو",kind:"ingredient",unit:"kg",on:8,re:5,cost:1.900},
+ {en:"Saffron",ar:"زعفران",kind:"ingredient",unit:"g",on:22,re:10,cost:0.350}];
+let expenses=[
+ {date:"2026-11-26",cat:{en:"Ingredients",ar:"مكونات"},amt:96.000,acc:"pA",ref:"INV-2281",by:"A"},
+ {date:"2026-11-24",cat:{en:"Fuel & transport",ar:"وقود ونقل"},amt:18.500,acc:"cash",ref:"",by:""},
+ {date:"2026-11-20",cat:{en:"Staff wages",ar:"أجور موظفين"},amt:120.000,acc:"bank",ref:"TRF-8812",by:""},
+ {date:"2026-11-15",cat:{en:"Machine maintenance",ar:"صيانة الآلات"},amt:45.000,acc:"cash",ref:"R-118",by:""},
+ {date:"2026-11-03",cat:{en:"Storage rent",ar:"إيجار المخزن"},amt:150.000,acc:"bank",ref:"TRF-8790",by:""}];
+const expCats=[{en:"Ingredients",ar:"مكونات"},{en:"Cups & cones",ar:"أكواب وأكواز"},{en:"Fuel & transport",ar:"وقود ونقل"},{en:"Staff wages",ar:"أجور موظفين"},{en:"Machine maintenance",ar:"صيانة الآلات"},{en:"Storage rent",ar:"إيجار المخزن"},{en:"Marketing",ar:"تسويق"}];
+let sales=[
+ {id:1,t:"14:02",w:180,fl:"F1",c:"cup",acc:"cash",amt:1.260,st:"paid"},{id:2,t:"14:09",w:240,fl:"F6",c:"cup",acc:"card",amt:1.680,st:"paid",ref:"A7731"},
+ {id:3,t:"14:15",w:150,fl:"F3",c:"cone",acc:"cash",amt:1.050,st:"paid"},{id:4,t:"14:21",w:300,fl:"F2",c:"cup",acc:"transfer",amt:2.100,st:"paid",ref:"TRF-55"}];
+let pos={ev:"E1",fl:"F1",c:"cup",acc:"cash",w:"",ref:"",online:true,queue:0};
+let role="owner";
+const roleScreens={owner:["dashboard","bookings","events","pos","inventory","expenses","partners"],partner:["dashboard","bookings","events","pos","inventory","expenses","partners"],
+ manager:["dashboard","bookings","events","pos","inventory","expenses"],staff:["events","pos","inventory"]};
+const icons={dashboard:"▦",bookings:"🗓",events:"★",pos:"⚖",inventory:"▤",expenses:"⇩",partners:"◔"};
+let cur="dashboard";
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const accName=id=>{const a=accounts.find(x=>x.id===id);return a?nm(a):t(id)};
+const tag=s=>{const c={confirmed:"ok",completed:"p",inquiry:"w",cancelled:"b",live:"ok",planned:"w",closed:"",paid:"ok",cancelled_s:"b"}[s]??"";return `<span class="tag ${c}">${t(s)}</span>`};
+function modal(html){$("#modal").innerHTML=html;$("#ov").classList.add("on")}
+function closeM(){$("#ov").classList.remove("on")}
+$("#ov").onclick=e=>{if(e.target.id==="ov")closeM()};
+const posRev=()=>sales.filter(s=>s.st==="paid").reduce((a,s)=>a+s.amt,0);
+
+/* ---------- views ---------- */
+const V={};
+V.dashboard=()=>{
+ const rev=bookings.filter(b=>b.date.startsWith("2026-11")&&b.status!=="cancelled").reduce((a,b)=>a+b.paid,0)+1284.650+posRev();
+ const exp=expenses.reduce((a,e)=>a+e.amt,0)+212.400;
+ const low=items.filter(i=>i.re&&i.on<i.re);
+ return `<div class="grid g4">
+ <div class="card kpi"><div class="l">${t("revMonth")}</div><div class="v">${money(rev)}</div><div class="s">+12% vs Oct</div></div>
+ <div class="card kpi"><div class="l">${t("expMonth")}</div><div class="v">${money(exp)}</div><div class="s">${expenses.length+6} ${L==="ar"?"قيد":"entries"}</div></div>
+ <div class="card kpi"><div class="l">${t("netMonth")}</div><div class="v" style="color:var(--ok)">${money(rev-exp)}</div><div class="s">÷ 3 ${t("partners")}</div></div>
+ <div class="card kpi"><div class="l">${t("bookings")}</div><div class="v">${bookings.filter(b=>b.status==="confirmed").length} / ${bookings.length}</div><div class="s">${t("confirmed")}</div></div></div>
+ <div class="grid g2" style="margin-top:12px">
+ <div class="card"><h3>${t("upcoming")}</h3>${events.filter(e=>e.status!=="closed").map(e=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${nm(e)}</b><div class="s" style="color:var(--mute);font-size:13px">${e.date} · ${e.loc}</div></div><span class="sp"></span>${tag(e.status)}</div>`).join("")}</div>
+ <div class="card"><h3>${t("bal")}</h3>${accounts.map(a=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${nm(a)}</span><span class="sp"></span><b class="num">${money(a.bal+(a.id==="cash"?posRev():0))}</b></div>`).join("")}</div>
+ <div class="card"><h3>${t("lowStock")}</h3>${low.map(i=>`<div style="margin:8px 0"><div class="row"><span>${nm(i)}</span><span class="sp"></span><span class="tag b">${i.on} / ${i.re} ${i.unit}</span></div><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,i.on/i.re*100)}%;background:var(--bad)"></i></div></div>`).join("")||"—"}</div>
+ <div class="card"><h3>${t("revenue")} — 6 ${L==="ar"?"أشهر":"months"}</h3>${[["Jun",820],["Jul",640],["Aug",710],["Sep",1180],["Oct",1520],["Nov",Math.round(rev)]].map(([m,v])=>`<div class="row" style="margin:6px 0"><span style="width:36px">${m}</span><div class="bar sp"><i style="width:${v/20}%"></i></div><span class="num" style="width:60px">${v}</span></div>`).join("")}</div></div>`;
+};
+V.bookings=()=>`<div class="row" style="margin-bottom:12px"><input id="bq" placeholder="${t("search")}" style="max-width:260px" oninput="filterB()"><select id="bs" style="max-width:180px" onchange="filterB()"><option value="">${t("all")}</option>${["inquiry","confirmed","completed","cancelled"].map(s=>`<option value="${s}">${t(s)}</option>`).join("")}</select><span class="sp"></span><button class="btn p" onclick="bookingForm()">+ ${t("newBooking")}</button></div>
+<div class="card tbl"><table><thead><tr><th>#</th><th>${t("customer")}</th><th>${t("pkg")}</th><th>${t("date")}</th><th>${t("location")}</th><th>${t("status")}</th><th class="num">${t("total")}</th><th class="num">${t("due")}</th></tr></thead><tbody id="btb"></tbody></table></div>`;
+function filterB(){const q=($("#bq")?.value||"").toLowerCase(),s=$("#bs")?.value||"";
+ $("#btb").innerHTML=bookings.filter(b=>(!s||b.status===s)&&(!q||(b.cust+b.no+b.loc).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)).map(b=>`<tr style="cursor:pointer" onclick="bookingForm('${b.no}')"><td>${b.no}</td><td>${b.cust}</td><td>${nm(packages.find(p=>p.id===b.pkg)).split(" —")[0]}</td><td>${b.date} ${b.time}</td><td>${b.loc}</td><td>${tag(b.status)}</td><td class="num">${money(b.total)}</td><td class="num">${b.total-b.paid>0?`<span style="color:var(--warn)">${money(b.total-b.paid)}</span>`:"—"}</td></tr>`).join("")}
+function bookingForm(no){const b=bookings.find(x=>x.no===no)||{no:"BK-00"+(34+bookings.length-5),cust:"",phone:"",pkg:"P1",date:"2026-12-15",time:"17:00",loc:"",guests:50,status:"inquiry",total:85,paid:0,fl:["F1"]};
+ modal(`<h2>${no?b.no:t("newBooking")}</h2><div class="grid g2">
+ <label class="f">${t("customer")}<input id="fc" value="${b.cust}"></label><label class="f">${t("phone")}<input id="fp" value="${b.phone}"></label>
+ <label class="f">${t("pkg")}<select id="fk" onchange="calcB()">${packages.map(p=>`<option value="${p.id}" ${p.id===b.pkg?"selected":""}>${nm(p)} — ${p.price}</option>`).join("")}</select></label>
+ <label class="f">${t("status")}<select id="fs">${["inquiry","confirmed","completed","cancelled"].map(s=>`<option value="${s}" ${s===b.status?"selected":""}>${t(s)}</option>`).join("")}</select></label>
+ <label class="f">${t("date")}<input type="date" id="fd" value="${b.date}"></label><label class="f">${t("time")}<input type="time" id="ft" value="${b.time}"></label>
+ <label class="f">${t("location")}<input id="fl" value="${b.loc}"></label><label class="f">${t("guests")}<input type="number" id="fg" value="${b.guests}"></label>
+ <label class="f">${t("transport")}<input type="number" step="0.001" id="ftr" value="${no?(b.total-packages.find(p=>p.id===b.pkg).price).toFixed(3):"0"}" oninput="calcB()"></label>
+ <label class="f">${t("deposit")} / ${t("paid")}<input type="number" step="0.001" id="fpd" value="${b.paid}" oninput="calcB()"></label></div>
+ <label class="f">${t("flavors")}<div class="chips" id="ffl">${flavors.map(f=>`<button type="button" class="chip ${b.fl.includes(f.id)?"on":""}" data-id="${f.id}" onclick="this.classList.toggle('on')">${nm(f)}</button>`).join("")}</div></label>
+ <div class="card" style="background:#f8fafc"><div class="row"><span>${t("total")}</span><span class="sp"></span><b id="ftot"></b></div><div class="row"><span>${t("due")}</span><span class="sp"></span><b id="fdue" style="color:var(--warn)"></b></div></div>
+ <div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn" onclick="closeM()">${t("cancel")}</button><button class="btn p" onclick="saveB('${no||""}')">${t("save")}</button></div>`);calcB()}
+function calcB(){const p=packages.find(x=>x.id===$("#fk").value).price,tot=p+(+$("#ftr").value||0);$("#ftot").textContent=money(tot);$("#fdue").textContent=money(tot-(+$("#fpd").value||0))}
+function saveB(no){const p=packages.find(x=>x.id===$("#fk").value).price;const o={cust:$("#fc").value||"—",phone:$("#fp").value,pkg:$("#fk").value,status:$("#fs").value,date:$("#fd").value,time:$("#ft").value,loc:$("#fl").value,guests:+$("#fg").value,total:p+(+$("#ftr").value||0),paid:+$("#fpd").value||0,fl:[...document.querySelectorAll("#ffl .chip.on")].map(c=>c.dataset.id)};
+ if(no)Object.assign(bookings.find(b=>b.no===no),o);else bookings.push({no:"BK-00"+(34+bookings.length-5),...o});closeM();render()}
+V.events=()=>`<div class="grid g2">${events.map(e=>{const b=bookings.find(x=>x.no===e.bk);return `<div class="card"><div class="row"><b>${nm(e)}</b><span class="sp"></span>${tag(e.status)}</div>
+ <div style="color:var(--mute);font-size:13px;margin:6px 0 10px">${e.date} · ${e.loc} · ${t(e.type)}${b?` · ${b.no}`:""}</div>
+ <div class="grid g3" style="gap:6px;text-align:center"><div class="card" style="padding:8px"><div class="s" style="font-size:12px;color:var(--mute)">${t("staff")}</div><b>${e.staff}</b></div><div class="card" style="padding:8px"><div style="font-size:12px;color:var(--mute)">${t("machines")}</div><b>${e.machines}</b></div><div class="card" style="padding:8px"><div style="font-size:12px;color:var(--mute)">${t("flavors")}</div><b>${b?b.fl.length:6}</b></div></div>
+ ${b?`<div style="margin-top:10px;font-size:13px">${b.fl.map(f=>`<span class="tag" style="margin:2px">${nm(flavors.find(x=>x.id===f))}</span>`).join("")}</div>`:""}
+ ${e.type==="public_pos"&&e.status!=="closed"?`<button class="btn p" style="margin-top:10px;width:100%" onclick="pos.ev='${e.id}';go('pos')">${t("openPos")} ⚖</button>`:""}
+ ${e.id==="E4"?`<div style="margin-top:10px;font-size:13px">${t("sales")}: <b>${money(318.430)}</b> · 214 ${t("salesCount")} · ${t("diff")}: <span class="tag ok">0.000</span></div>`:""}</div>`}).join("")}</div>`;
+V.pos=()=>{const w=+pos.w||0,amt=+(w/100*cfg.price100).toFixed(3),ev=events.find(e=>e.id===pos.ev);
+ return `<div class="pos-wrap"><div class="phone">
+ <div class="row"><b>${nm(ev)}</b><span class="sp"></span><span class="net ${pos.online?"on":"off"}" onclick="toggleNet()" style="cursor:pointer">● ${pos.online?t("online"):t("offline")}</span></div>
+ ${pos.queue?`<div class="banner" style="margin:8px 0">${pos.queue} ${t("queued")} <button class="btn sm" style="float:inline-end" onclick="syncQ()" ${pos.online?"":"disabled"}>${t("sync")}</button></div>`:""}
+ <div class="chips" style="margin:10px 0">${flavors.map(f=>`<button class="chip ${pos.fl===f.id?"on":""}" onclick="pos.fl='${f.id}';render()">${nm(f)}</button>`).join("")}</div>
+ <div class="seg" style="margin-bottom:8px">${["cup","cone"].map(c=>`<button class="${pos.c===c?"on":""}" onclick="pos.c='${c}';render()">${t(c)}</button>`).join("")}</div>
+ <div class="wdisp">${pos.w||"0"} <small style="font-size:16px">g</small></div>
+ <div class="price">${money(amt)}</div><div style="text-align:center;color:var(--mute);font-size:12px">${money(cfg.price100)} ${t("per100")}</div>
+ <div class="keys" dir="ltr">${[1,2,3,4,5,6,7,8,9,t("clear"),0,"⌫"].map(k=>`<button onclick="key('${k}')">${k}</button>`).join("")}</div>
+ <div class="seg">${["cash","card","transfer"].map(a=>`<button class="${pos.acc===a?"on":""}" onclick="pos.acc='${a}';render()">${t(a)}</button>`).join("")}</div>
+ ${pos.acc!=="cash"?`<input id="pref" placeholder="${t("ref")}" style="margin-top:8px" value="${pos.ref}" oninput="pos.ref=this.value">`:""}
+ <button class="btn p" style="width:100%;margin-top:10px;padding:14px;font-size:18px" ${w?"":"disabled"} onclick="charge()">${t("charge")} ${money(amt)}</button>
+ <div class="row" style="margin-top:14px"><b>${t("sales")}</b><span class="sp"></span><span class="tag p">${money(posRev())}</span></div>
+ <div>${sales.slice().reverse().map(s=>`<div class="sale ${s.st!=="paid"?"x":""}"><span>${s.t} · ${nm(flavors.find(f=>f.id===s.fl))} · ${s.w}g · ${t(s.acc)}${s.ref?" #"+s.ref:""}${s.q?" ⏳":""}</span><span class="row" style="gap:6px"><b class="num">${s.amt.toFixed(3)}</b>${s.st==="paid"?`<button class="btn sm" onclick="cancelSale(${s.id})">✕</button>`:""}</span></div>`).join("")}</div>
+ <button class="btn" style="width:100%;margin-top:12px" onclick="eod()">${t("eod")}</button></div></div>`};
+function key(k){if(k==="⌫")pos.w=pos.w.slice(0,-1);else if(k===t("clear"))pos.w="";else if(pos.w.length<4)pos.w=(pos.w+k).replace(/^0+/,"");render()}
+function charge(){const w=+pos.w,now=new Date();sales.push({id:Date.now(),t:now.toTimeString().slice(0,5),w,fl:pos.fl,c:pos.c,acc:pos.acc,ref:pos.acc!=="cash"?pos.ref:"",amt:+(w/100*cfg.price100).toFixed(3),st:"paid",q:!pos.online});if(!pos.online)pos.queue++;pos.w="";pos.ref="";render()}
+function toggleNet(){pos.online=!pos.online;render()}
+function syncQ(){sales.forEach(s=>s.q=false);pos.queue=0;render()}
+function cancelSale(id){const s=sales.find(x=>x.id===id);modal(`<h2>${t("cancelSale")}</h2><p>${s.t} · ${s.w}g · <b>${money(s.amt)}</b></p>
+ <label class="f">${t("reason")}<select id="cr"><option></option><option>${L==="ar"?"خطأ في الإدخال":"Wrong entry"}</option><option>${L==="ar"?"العميل غيّر رأيه":"Customer changed mind"}</option><option>${L==="ar"?"مشكلة في المنتج":"Product issue"}</option></select></label>
+ <label class="f">${t("pin")}<input id="cp" type="password" inputmode="numeric" maxlength="6"></label><div style="font-size:12px;color:var(--mute)">${t("pinHint")}</div><div id="cerr" style="color:var(--bad);margin-top:6px"></div>
+ <div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn" onclick="closeM()">${t("close")}</button><button class="btn d" onclick="doCancel(${id})">${t("cancelSale")}</button></div>`)}
+function doCancel(id){if(!$("#cr").value){$("#cerr").textContent=t("reasonReq");return}if($("#cp").value!=="1234"){$("#cerr").textContent=t("wrongPin");return}sales.find(x=>x.id===id).st="cancelled";closeM();render()}
+function eod(){const by=a=>sales.filter(s=>s.st==="paid"&&s.acc===a).reduce((x,s)=>x+s.amt,0);const fl=20;
+ modal(`<h2>${t("eod")} — ${nm(events.find(e=>e.id===pos.ev))}</h2><table><thead><tr><th>${t("account")}</th><th class="num">${t("expected")}</th><th class="num">${t("counted")}</th><th class="num">${t("diff")}</th></tr></thead><tbody>
+ ${["cash","card","transfer"].map(a=>{const e=by(a)+(a==="cash"?fl:0);return `<tr><td>${t(a)}${a==="cash"?` <small style="color:var(--mute)">(+${fl} float)</small>`:""}</td><td class="num">${e.toFixed(3)}</td><td><input type="number" step="0.001" style="width:100px" data-e="${e}" oninput="const d=(+this.value-this.dataset.e);this.parentNode.nextElementSibling.innerHTML='<span class=\\'tag '+(Math.abs(d)<.0005?'ok':'b')+'\\'>'+d.toFixed(3)+'</span>'"></td><td class="num">—</td></tr>`}).join("")}</tbody></table>
+ <label class="f" style="margin-top:10px">${t("notes")}<textarea rows="2"></textarea></label><div class="row"><span class="sp"></span><button class="btn" onclick="closeM()">${t("close")}</button><button class="btn p" onclick="closeM()">${t("confirmClose")}</button></div>`)}
+V.inventory=()=>`<div class="card tbl"><table><thead><tr><th>${t("item")}</th><th>${t("kind")}</th><th class="num">${t("onHand")}</th><th>${t("unit")}</th><th class="num">${t("reorder")}</th><th class="num">${t("value")}</th><th></th></tr></thead><tbody>
+${items.map(i=>`<tr><td>${nm(i)}</td><td><span class="tag">${t(i.kind)}</span></td><td class="num">${i.on}</td><td>${i.unit}</td><td class="num">${i.re||"—"}</td><td class="num">${i.cost?money(i.on*i.cost):"—"}</td><td>${i.re&&i.on<i.re?'<span class="tag b">▼</span>':""}</td></tr>`).join("")}</tbody></table></div>
+<div class="card" style="margin-top:12px"><h3>${t("recipe")} — ${nm(flavors[5])} (5 kg)</h3><table><tbody>
+<tr><td>${nm(items[4])}</td><td class="num">4.6 kg</td></tr><tr><td>${nm(items[7])}</td><td class="num">3 g</td></tr><tr><td>${L==="ar"?"هيل مطحون":"Ground cardamom"}</td><td class="num">25 g</td></tr><tr><td>${L==="ar"?"حليب":"Milk"}</td><td class="num">0.4 L</td></tr></tbody></table>
+<div style="font-size:13px;color:var(--mute);margin-top:8px">${L==="ar"?"تكلفة 100 غ ≈ 0.231 ر.ع · سعر البيع 0.700 ر.ع":"Cost per 100 g ≈ 0.231 OMR · sell 0.700 OMR"}</div></div>`;
+V.expenses=()=>`<div class="row" style="margin-bottom:12px"><span class="sp"></span><button class="btn p" onclick="expForm()">+ ${t("addExpense")}</button></div>
+<div class="card tbl"><table><thead><tr><th>${t("date")}</th><th>${t("category")}</th><th>${t("account")}</th><th>${t("ref")}</th><th>${t("paidBy")}</th><th class="num">${t("amount")}</th></tr></thead><tbody>
+${expenses.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td>${e.date}</td><td>${nm(e.cat)}</td><td>${accName(e.acc)}</td><td>${e.ref||"—"}</td><td>${e.by?nm(partners.find(p=>p.id===e.by)):"—"}</td><td class="num">${money(e.amt)}</td></tr>`).join("")}</tbody></table></div>`;
+function expForm(){modal(`<h2>${t("addExpense")}</h2><div class="grid g2"><label class="f">${t("date")}<input type="date" id="ed" value="2026-11-28"></label><label class="f">${t("amount")}<input type="number" step="0.001" id="ea"></label>
+ <label class="f">${t("category")}<select id="ec">${expCats.map((c,i)=>`<option value="${i}">${nm(c)}</option>`).join("")}</select></label>
+ <label class="f">${t("account")}<select id="eacc">${accounts.map(a=>`<option value="${a.id}">${nm(a)}</option>`).join("")}</select></label>
+ <label class="f">${t("ref")}<input id="er"></label><label class="f">${t("event")}<select><option>—</option>${events.map(e=>`<option>${nm(e)}</option>`).join("")}</select></label></div>
+ <div class="row"><span class="sp"></span><button class="btn" onclick="closeM()">${t("cancel")}</button><button class="btn p" onclick="saveE()">${t("save")}</button></div>`)}
+function saveE(){const acc=$("#eacc").value,amt=+$("#ea").value;if(!amt)return;expenses.push({date:$("#ed").value,cat:expCats[$("#ec").value],amt,acc,ref:$("#er").value,by:acc.startsWith("p")?acc[1]:""});const p=partners.find(x=>"p"+x.id===acc);if(p)p.fronted+=amt;closeM();render()}
+V.partners=()=>{const rev=4120.650+posRev(),cogs=968.200,exp=expenses.reduce((a,e)=>a+e.amt,0)+1240.000,oi=60.000,net=rev-cogs-exp+oi;
+ return `<div class="row" style="margin-bottom:12px"><label class="f" style="margin:0">${t("period")}<select style="width:200px"><option>2026 Q4 (Oct–Dec)</option><option>2026 Q3</option></select></label></div>
+ <div class="grid g4"><div class="card kpi"><div class="l">${t("revenue")}</div><div class="v">${money(rev)}</div></div><div class="card kpi"><div class="l">${t("cogs")}</div><div class="v">${money(cogs)}</div></div>
+ <div class="card kpi"><div class="l">${t("expenses")} + ${t("otherInc")}</div><div class="v">${money(exp-oi)}</div></div><div class="card kpi"><div class="l">${t("netMonth")}</div><div class="v" style="color:var(--ok)">${money(net)}</div></div></div>
+ <div class="card tbl" style="margin-top:12px"><table><thead><tr><th>${t("partners")}</th><th class="num">${t("share")}</th><th class="num">${t("shareAmt")}</th><th class="num">+ ${t("fronted")}</th><th class="num">− ${t("received")}</th><th class="num">${t("netDue")}</th></tr></thead><tbody>
+ ${partners.map(p=>{const s=net*p.share/100,d=s+p.fronted-p.received;return `<tr><td>${nm(p)}</td><td class="num">${p.share.toFixed(2)}%</td><td class="num">${money(s)}</td><td class="num">${money(p.fronted)}</td><td class="num">${money(p.received)}</td><td class="num"><b>${money(d)}</b></td></tr>`}).join("")}</tbody></table>
+ <div style="font-size:12px;color:var(--mute);margin-top:8px">${L==="ar"?"الصافي المستحق = الحصة + ما دفعه الشريك شخصياً − ما استلمه في حسابه الشخصي":"Net due = share + expenses paid personally − income received into personal account"}</div></div>`};
+
+/* ---------- shell ---------- */
+function go(s){cur=s;render();window.scrollTo(0,0)}
+function render(){
+ document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+ const allowed=roleScreens[role];if(!allowed.includes(cur))cur=allowed[0];
+ const links=allowed.map(s=>`<a class="${s===cur?"on":""}" onclick="go('${s}')"><b>${icons[s]}</b> ${t(s)}</a>`).join("");
+ $("#nav").innerHTML=links;$("#mnav").innerHTML=links;
+ $("#title").textContent=t(cur);$("#lang").textContent=L==="ar"?"English":"العربية";$("#demoNote").textContent=t("demo");
+ $("#tenantName").textContent=L==="ar"?"ديمو للتأجير":"Demo Rentals";
+ $("#role").innerHTML=["owner","partner","manager","staff"].map(r=>`<option value="${r}" ${r===role?"selected":""}>${t("role"+r[0].toUpperCase()+r.slice(1))}</option>`).join("");
+ $("#view").innerHTML=V[cur]();if(cur==="bookings")filterB();
+}
+$("#lang").onclick=()=>{L=L==="ar"?"en":"ar";render()};
+$("#role").onchange=e=>{role=e.target.value;render()};
+render();
+</script>
+</body>
+</html>
