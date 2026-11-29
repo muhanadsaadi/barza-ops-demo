@@ -33,7 +33,7 @@ export function createMock() {
     function run() {
       const tbl = db[name]; let rows;
       if (op === "insert" || op === "upsert") {
-        rows = [].concat(payload).map(r => ({ id: id(), created_at: String(Date.now()), ...r }));
+        rows = [].concat(payload).map(r => ({ id: id(), created_at: String(Date.now()), ...(name === "payments" ? { paid_at: new Date().toISOString() } : {}), ...r }));
         if (name === "bookings") rows.forEach(r => r.number = "BK-" + String(tbl.length + 1).padStart(4, "0"));
         if (op === "upsert" && name === "settings") rows.forEach(r => { const i = tbl.findIndex(x => x.key === r.key); if (i >= 0) tbl.splice(i, 1); });
         tbl.push(...rows);
